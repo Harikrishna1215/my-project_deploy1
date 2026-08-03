@@ -1,0 +1,30 @@
+@use './variables' as *;
+
+@mixin glass-panel($blur: 16px, $bg: $bg-card, $border: $border-glass) {
+  background: $bg;
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid $border;
+  box-shadow: $shadow-glass;
+}
+
+@mixin text-gradient($gradient: $grad-cyan-purple) {
+  background: $gradient;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin hover-glow($color: $cyan-neon) {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover {
+    box-shadow: 0 0 20px rgba($color, 0.35);
+    border-color: rgba($color, 0.6);
+    transform: translateY(-4px);
+  }
+}

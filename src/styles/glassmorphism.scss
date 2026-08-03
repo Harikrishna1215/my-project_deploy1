@@ -1,0 +1,83 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.glass-card {
+  @include glass-panel(16px, $bg-card, $border-glass);
+  border-radius: $radius-md;
+  padding: 1.75rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.05),
+      transparent
+    );
+    transition: left 0.6s ease;
+  }
+
+  &:hover {
+    border-color: rgba($cyan-neon, 0.4);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 243, 255, 0.15);
+
+    &::before {
+      left: 100%;
+    }
+  }
+}
+
+.glass-nav {
+  @include glass-panel(20px, rgba(7, 9, 14, 0.8), rgba(255, 255, 255, 0.08));
+}
+
+.glass-modal {
+  @include glass-panel(24px, rgba(12, 16, 26, 0.92), rgba(0, 243, 255, 0.2));
+  border-radius: $radius-lg;
+}
+
+.neon-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: $radius-full;
+  font-family: $font-heading;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  border: 1px solid rgba($cyan-neon, 0.5);
+  background: rgba($cyan-neon, 0.1);
+  color: $cyan-neon;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover {
+    background: $cyan-neon;
+    color: #000;
+    box-shadow: 0 0 25px rgba($cyan-neon, 0.6);
+    transform: translateY(-2px);
+  }
+
+  &.secondary {
+    border-color: rgba($purple-neon, 0.5);
+    background: rgba($purple-neon, 0.1);
+    color: $purple-neon;
+
+    &:hover {
+      background: $purple-neon;
+      color: #fff;
+      box-shadow: 0 0 25px rgba($purple-neon, 0.6);
+    }
+  }
+}
